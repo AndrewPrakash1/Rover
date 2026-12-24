@@ -1,7 +1,7 @@
 # Project H.A.R.D. (Hazard Assessment & Reporting Device)
 
 ##Team
-##Andrew Prakash  andrewb2506#gmail.com
+##Andrew Prakash  andrewb2506@gmail.com
 ##Piyush Tandon   ppiyush_be24@thapar.edu
 
 
@@ -43,7 +43,7 @@ H.A.R.D. avoids the pitfalls of monolithic systems by distributing the computati
 
 
 
-![alt text](https://github.com/Vectorique2506/Rover/blob/main/WhatsApp%20Image%202026-07-19%20at%2012.13.27%20PM.jpeg)
+![alt text](assets/WhatsApp%20Image%202026-07-19%20at%2012.13.27%20PM.jpeg)
 
 ---
 
@@ -236,15 +236,13 @@ Replace `COM3` with the port assigned to your Arduino.
 
 The project uses **YOLOv8 Nano**.
 
-It will download automatically on the first run:
+Ultralytics downloads `yolov8n.pt` automatically on the first run — do **not** commit weight files (they are gitignored via `*.pt`):
 
 ```python
 from ultralytics import YOLO
 
 model = YOLO("yolov8n.pt")
 ```
-
-Alternatively, manually place `yolov8n.pt` inside the `models/` directory.
 
 ---
 
@@ -285,22 +283,22 @@ Inspecting Environment...
 ```text
 HARD/
 │
+├── assets/                  # images used in the README
 ├── arduino/
 │   └── hard_controller.ino
 │
-├── models/
-│   └── yolov8n.pt
+├── core_ai/
+│   ├── main_fsm.py
+│   └── npu_yolo_loader.py
 │
-├── src/
-│   ├── hazard_detection.py
-│   ├── report_generator.py
-│   ├── vlm_reasoning.py
-│   └── utils.py
-│
+├── app.py
 ├── requirements.txt
 ├── README.md
+├── .gitignore
 └── LICENSE
 ```
+
+> **Note:** YOLO `.pt` weights are not stored in this repo. Ultralytics fetches `yolov8n.pt` automatically the first time you load the model.
 
 ---
 
@@ -330,7 +328,7 @@ The system will:
 
 
 
-![alt text](https://github.com/Vectorique2506/Rover/blob/main/WhatsApp%20Image%202026-07-19%20at%2010.52.18%20AM.jpeg)
+![alt text](assets/WhatsApp%20Image%202026-07-19%20at%2010.52.18%20AM.jpeg)
 
 
 

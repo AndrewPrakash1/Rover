@@ -1,0 +1,10 @@
+# Ultralytics / YOLO weights (downloaded automatically on first run)
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env

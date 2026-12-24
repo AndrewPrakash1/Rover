@@ -26,19 +26,18 @@ HOW IT WORKS
 
 SETUP (step by step)
 ---------------------
-1. Put this file in the SAME folder as yolov8n.pt (e.g. next to your `core_ai`
-   folder, or copy yolov8n.pt beside this file).
-2. Install dependencies:
+1. Install dependencies (Ultralytics will download yolov8n.pt on first run;
+   weight files are gitignored and should not be committed):
        pip install flask opencv-python ultralytics moondream pyserial
-3. Edit the CONFIG block below:
+2. Edit the CONFIG block below:
        - PHONE_CAMERA_URL -> your IP webcam stream URL
        - ARDUINO_PORT     -> your Arduino's COM port (or set to None to skip it)
-4. Run it:
+3. Run it:
        python app.py
-5. Open the dashboard:
+4. Open the dashboard:
        http://localhost:5000
    (or http://<your-pc-ip>:5000 from another device on the same WiFi)
-6. Press the "Stop" button on the page (or Ctrl+C in the terminal) to shut
+5. Press the "Stop" button on the page (or Ctrl+C in the terminal) to shut
    down cleanly.
 """
 
